@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --color-brand-dark: #111111;
+  --color-brand-charcoal: #1e1e1e;
+  --color-brand-cream: #FDFBF7;
+  --color-brand-sand: #F4EFEB;
+  --color-brand-border: #E8E2D9;
+  --color-brand-muted: #736E67;
+  --color-brand-accent: #B89569;
+  --color-brand-accent-dark: #8F6E45;
+}
+
+/* Custom editorial typography & aesthetics */
+@layer base {
+  body {
+    background-color: #FDFBF7;
+    color: #111111;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+.font-serif-luxury {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-display-luxury {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Arabic typography overrides */
+html[lang="ar"] body {
+  font-family: 'Readex Pro', -apple-system, sans-serif;
+  letter-spacing: normal;
+}
+html[lang="ar"] .font-serif-luxury,
+html[lang="ar"] .font-display-luxury {
+  font-family: 'Amiri', serif;
+}
+
+/* Amharic / Ethiopic typography overrides */
+html[lang="am"] body {
+  font-family: 'Noto Sans Ethiopic', -apple-system, sans-serif;
+  letter-spacing: normal;
+}
+html[lang="am"] .font-serif-luxury,
+html[lang="am"] .font-display-luxury {
+  font-family: 'Noto Serif Ethiopic', serif;
+}
+
+/* Custom luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FDFBF7;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5CEBF;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A89F8E;
+}
+
+/* Editorial image zoom effect */
+.editorial-img-container {
+  overflow: hidden;
+}
+.editorial-img-container img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.editorial-img-container:hover img {
+  transform: scale(1.04);
+}
+
