@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/Amra-wears/',
+  base: process.env.VERCEL ? '/' : '/Amra-wears/',
   plugins: [
     react(),
     tailwindcss(),
